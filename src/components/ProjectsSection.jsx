@@ -23,6 +23,7 @@ const deployedProjects = [
       'A full-stack MERN application for discovering events, verifying bookings via email OTP, and managing events, seat inventory, and confirmations through user and admin dashboards.',
     liveUrl: 'https://harish-kumar99.github.io/event-project/',
     displayUrl: 'harish-kumar99.github.io/event-project/',
+    repoUrl: 'https://github.com/Harish-kumar99/event-project',
     highlightsTitle: 'ARCHITECTURE & WORKFLOWS',
     highlights: [
       {
