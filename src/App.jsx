@@ -6,6 +6,7 @@ import {
 } from 'lucide-react'
 import SectionHeading from './components/SectionHeading'
 import Tag from './components/Tag'
+import ProjectsSection from './components/ProjectsSection'
 
 const links = {
   github: 'https://github.com/Harish-kumar99',
@@ -115,7 +116,7 @@ function ExternalLink({ href, children, className = '' }) {
 
 function Header({ theme, setTheme }) {
   const [open, setOpen] = useState(false)
-  const nav = [['Bio', '#about'], ['Skills', '#skills'], ['Experience', '#experience'], ['Articles', '#writing'], ['Work', '#work'], ['Learning', '#education'], ['Contact', '#contact']]
+  const nav = [['Projects', '#projects'], ['Bio', '#about'], ['Skills', '#skills'], ['Experience', '#experience'], ['Articles', '#writing'], ['Work', '#work'], ['Learning', '#education'], ['Contact', '#contact']]
   return (
     <header className="site-header">
       <a href="#home" className="wordmark">HARISH<span>.</span></a>
@@ -273,5 +274,5 @@ function Footer() {
 
 export default function App() {
   const [theme, setTheme] = useState('dark')
-  return <div className={`app theme-${theme}`}><Header theme={theme} setTheme={setTheme} /><main><Hero /><Metrics /><About /><Skills /><Experience /><Writing /><Work /><Education /><Contact /></main><Footer /></div>
+  return <div className={`app theme-${theme}`}><Header theme={theme} setTheme={setTheme} /><main><Hero /><Metrics /><ProjectsSection /><About /><Skills /><Experience /><Writing /><Work /><Education /><Contact /></main><Footer /></div>
 }
