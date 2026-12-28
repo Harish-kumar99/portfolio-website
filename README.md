@@ -51,7 +51,7 @@ If you instead name the repository `Harish-kumar99.github.io`, adjust the workfl
 
 ## Update your resume
 
-Replace `public/Harish_Kumar_Resume.pdf` with the latest PDF while keeping the same filename. The Download Resume link points to this local asset and works after deployment.
+Replace `public/Harish_AI_Backend_FullStack_Engineer_Resume.pdf` with the latest PDF while keeping the same filename. The Download Resume link points to this local asset and works after deployment.
 
 ## Update profile links and content
 
