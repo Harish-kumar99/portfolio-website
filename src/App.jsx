@@ -162,9 +162,9 @@ function Header({ theme, setTheme }) {
   const [open, setOpen] = useState(false)
   const nav = [
     ['Skills', '#skills'],
+    ['Projects', '#projects'],
     ['About', '#about'],
     ['Experience', '#experience'],
-    ['Projects', '#projects'],
     ['Resume', '#resume'],
     ['Articles', '#writing'],
     ['Education', '#education'],
@@ -584,9 +584,9 @@ export default function App() {
         <Hero />
         <Metrics />
         <SkillsSection />
+        <ProjectsSection githubUrl={links.github} />
         <About />
         <Experience />
-        <ProjectsSection githubUrl={links.github} />
         <ResumeSection resumeUrl={links.resume} />
         <Writing />
         <Education />
