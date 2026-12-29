@@ -1,13 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowUpRight,
-  Bot,
-  CheckCircle2,
-  Clock3,
-  Cpu,
-  Database,
   ExternalLink,
-  FileText,
   Github,
   Globe,
   Maximize2,
@@ -15,66 +9,57 @@ import {
   RotateCw,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   X,
 } from 'lucide-react'
+import LocalAiArchitectureDiagram, {
+  LocalAiArchitectureModal,
+} from './LocalAiArchitectureDiagram'
 import SectionHeading from './SectionHeading'
 import Tag from './Tag'
+import { AI_ASSISTANT_REPO_URL } from '../data/localAiAssistantData'
 
 const featuredProjects = [
   {
     id: 'local-ai-assistant',
     filterGroup: 'ai-backend',
-    category: 'PYTHON · LOCAL GENAI & RAG',
-    statusLabel: 'ACTIVE BUILD · PERSONAL AI PROJECT',
-    statusTone: 'progress',
-    title: 'Local AI Assistant (Python RAG)',
+    category: 'PYTHON · LLMS, EMBEDDINGS & RAG',
+    statusLabel: 'RUNS LOCALLY · LOCAL AI INFERENCE',
+    statusTone: 'local',
+    title: 'Local AI Assistant – Exploring LLMs and RAG',
     summary:
-      'A privacy-first local AI assistant built in Python to ingest documents, generate embeddings, retrieve relevant context via vector search, and answer grounded queries using local LLMs served through Ollama.',
-    completedFeatures: [
-      'Document processing pipeline for loading and chunking local files into searchable segments',
-      'Embedding generation and vector search integration for semantic context retrieval',
-      'Local LLM inference wired through Ollama for Retrieval-Augmented Generation (RAG)',
-    ],
-    inProgressFeatures: [
-      'Expanding vector database workflows with ChromaDB for persistent collection management',
-      'Refining retrieval relevance, chunking strategies, and conversational follow-up handling',
-    ],
-    pipelineStages: [
+      'Built a local AI-powered assistant to explore and implement Large Language Models, embeddings, semantic search, vector databases and Retrieval-Augmented Generation (RAG) using Gemma 3:1B, Ollama, Nomic Embeddings and ChromaDB.',
+    repoUrl: AI_ASSISTANT_REPO_URL,
+    isArchitecturePreview: true,
+    highlightsTitle: 'ARCHITECTURE & AI PIPELINE',
+    highlights: [
       {
-        id: 'ingest',
-        label: 'Document Processing',
-        icon: FileText,
-        state: 'Completed',
-        detail:
-          'Parses local documents and splits content into overlapping text chunks ready for embedding.',
+        label: 'Local LLM Inference',
+        text: 'Gemma 3:1B (gemma3:1b) served locally via Ollama with token-by-token streaming for both Normal Chat and Document Q&A.',
       },
       {
-        id: 'embed',
-        label: 'Embeddings',
-        icon: Cpu,
-        state: 'Completed',
-        detail:
-          'Converts processed document chunks and user queries into dense vector representations in Python.',
+        label: 'Document Ingestion & Chunking',
+        text: 'PyMuPDF (pymupdf) PDF text extraction paired with heading-aware sentence chunking (chunk_size=500) in Python.',
       },
       {
-        id: 'search',
-        label: 'Vector Search',
-        icon: Database,
-        state: 'Completed · Expanding',
-        detail:
-          'Matches query vectors against indexed chunks for semantic retrieval; exploring ChromaDB persistence.',
+        label: 'Embeddings & Vector Search',
+        text: 'Nomic Embed Text (nomic-embed-text) embeddings stored in persistent ChromaDB (./chroma_db) with top-5 retrieval and a 0.9 distance threshold.',
       },
       {
-        id: 'rag',
-        label: 'Ollama RAG Generation',
-        icon: Bot,
-        state: 'Completed',
-        detail:
-          'Injects retrieved context into local Ollama model prompts to generate grounded responses offline.',
+        label: 'Prompt Grounding & Persistence',
+        text: 'Strict context-only RAG prompting with follow-up topic tracking, plus SQLite (chatbot.db) conversation history across modes.',
       },
     ],
-    tags: ['Python', 'RAG', 'Ollama', 'Embeddings', 'Vector Search', 'LLMs', 'ChromaDB (Exploring)'],
+    tags: [
+      'Python',
+      'Gemma 3:1B',
+      'Ollama',
+      'Nomic Embed Text',
+      'ChromaDB',
+      'RAG',
+      'PyMuPDF',
+      'SQLite',
+      'Streamlit',
+    ],
   },
   {
     id: 'event-project',
@@ -197,58 +182,6 @@ const enterpriseSystems = [
     tags: ['Node.js', 'React.js', 'PostgreSQL', 'AWS Cognito', 'Apollo API'],
   },
 ]
-
-function LocalAssistantPreview({ project }) {
-  const [selectedStage, setSelectedStage] = useState(project.pipelineStages[0].id)
-  const activeStage =
-    project.pipelineStages.find((stage) => stage.id === selectedStage) ||
-    project.pipelineStages[0]
-
-  return (
-    <div className="rag-preview-panel">
-      <div className="rag-preview-head">
-        <span className="rag-preview-title">
-          <Sparkles size={13} /> Implemented RAG Pipeline
-        </span>
-        <span className="rag-preview-env">Local Python · Offline LLM</span>
-      </div>
-
-      <div className="rag-stage-list" role="tablist" aria-label="RAG pipeline stages">
-        {project.pipelineStages.map((stage) => {
-          const Icon = stage.icon
-          const isActive = stage.id === activeStage.id
-          return (
-            <button
-              key={stage.id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              className={`rag-stage-item ${isActive ? 'active' : ''}`}
-              onClick={() => setSelectedStage(stage.id)}
-            >
-              <span className="rag-stage-icon">
-                <Icon size={15} />
-              </span>
-              <span className="rag-stage-meta">
-                <strong>{stage.label}</strong>
-                <small>{stage.state}</small>
-              </span>
-            </button>
-          )
-        })}
-      </div>
-
-      <div className="rag-stage-detail" role="tabpanel">
-        <div className="rag-detail-top">
-          <span className="eyebrow">SELECTED STAGE</span>
-          <span className="rag-state-pill">{activeStage.state}</span>
-        </div>
-        <h4>{activeStage.label}</h4>
-        <p>{activeStage.detail}</p>
-      </div>
-    </div>
-  )
-}
 
 function LivePreviewFrame({ project, onExpand }) {
   const [viewport, setViewport] = useState('desktop')
@@ -564,43 +497,17 @@ export default function ProjectsSection({ githubUrl }) {
                 <h3>{project.title}</h3>
                 <p className="project-summary">{project.summary}</p>
 
-                {project.completedFeatures ? (
-                  <div className="project-status-split">
-                    <div className="status-block">
-                      <span className="status-block-label completed">
-                        <CheckCircle2 size={13} /> Implemented Features
-                      </span>
-                      <ul>
-                        {project.completedFeatures.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="status-block">
-                      <span className="status-block-label wip">
-                        <Clock3 size={13} /> Work in Progress
-                      </span>
-                      <ul>
-                        {project.inProgressFeatures.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="project-highlights">
-                    <span className="eyebrow">{project.highlightsTitle}</span>
-                    <dl className="highlight-list">
-                      {project.highlights.map((item) => (
-                        <div className="highlight-row" key={item.label}>
-                          <dt>{item.label}</dt>
-                          <dd>{item.text}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                )}
+                <div className="project-highlights">
+                  <span className="eyebrow">{project.highlightsTitle}</span>
+                  <dl className="highlight-list">
+                    {project.highlights.map((item) => (
+                      <div className="highlight-row" key={item.label}>
+                        <dt>{item.label}</dt>
+                        <dd>{item.text}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
 
                 <div className="tag-list">
                   {project.tags.map((tag) => (
@@ -608,9 +515,9 @@ export default function ProjectsSection({ githubUrl }) {
                   ))}
                 </div>
 
-                {(project.liveUrl || project.repoUrl) && (
-                  <div className="project-actions">
-                    {project.liveUrl && (
+                <div className="project-actions">
+                  {project.liveUrl ? (
+                    <>
                       <a
                         className="button button-primary"
                         href={project.liveUrl}
@@ -619,8 +526,6 @@ export default function ProjectsSection({ githubUrl }) {
                       >
                         Open live demo <ArrowUpRight size={15} />
                       </a>
-                    )}
-                    {project.liveUrl && (
                       <button
                         type="button"
                         className="button button-secondary"
@@ -628,23 +533,47 @@ export default function ProjectsSection({ githubUrl }) {
                       >
                         <Maximize2 size={14} /> Expand preview
                       </button>
-                    )}
-                    {project.repoUrl && (
-                      <a
-                        className="project-repo-link"
-                        href={project.repoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        <Github size={14} /> Source code <ArrowUpRight size={13} />
-                      </a>
-                    )}
-                  </div>
-                )}
+                      {project.repoUrl && (
+                        <a
+                          className="project-repo-link"
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          <Github size={14} /> Source code <ArrowUpRight size={13} />
+                        </a>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      {project.repoUrl && (
+                        <a
+                          className="button button-primary"
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          <Github size={15} /> View GitHub repo <ArrowUpRight size={15} />
+                        </a>
+                      )}
+                      {project.isArchitecturePreview && (
+                        <button
+                          type="button"
+                          className="button button-secondary"
+                          onClick={() => setModalState({ type: 'architecture', project })}
+                        >
+                          <Maximize2 size={14} /> Expand architecture
+                        </button>
+                      )}
+                    </>
+                  )}
+                </div>
               </div>
 
-              {project.pipelineStages ? (
-                <LocalAssistantPreview project={project} />
+              {project.isArchitecturePreview ? (
+                <LocalAiArchitectureDiagram
+                  onExpand={() => setModalState({ type: 'architecture', project })}
+                />
               ) : (
                 <LivePreviewFrame
                   project={project}
@@ -708,13 +637,16 @@ export default function ProjectsSection({ githubUrl }) {
         </a>
       </div>
 
-      {modalState && (
-        <ProjectPreviewModal
-          project={modalState.project}
-          initialViewport={modalState.viewport}
-          onClose={() => setModalState(null)}
-        />
-      )}
+      {modalState &&
+        (modalState.type === 'architecture' ? (
+          <LocalAiArchitectureModal onClose={() => setModalState(null)} />
+        ) : (
+          <ProjectPreviewModal
+            project={modalState.project}
+            initialViewport={modalState.viewport}
+            onClose={() => setModalState(null)}
+          />
+        ))}
     </section>
   )
 }

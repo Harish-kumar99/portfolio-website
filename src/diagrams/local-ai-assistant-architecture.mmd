@@ -1,0 +1,23 @@
+flowchart TD
+    U[User] --> UI[Streamlit UI]
+
+    UI -->|Normal Chat| NC[Conversation Manager]
+    NC --> OC[Ollama Client]
+    OC --> GEM[Gemma 3:1B]
+    GEM --> RESP[Streamed Response]
+    RESP --> UI
+
+    UI -->|Document Q&A| RAG[RAG Pipeline]
+    PDF[PDF Document] --> EXT[PyMuPDF Extraction]
+    EXT --> CH[Heading-aware Chunking]
+    CH --> EMB[Nomic Embeddings]
+    EMB --> VS[(ChromaDB)]
+
+    RAG --> QE[Question Embedding]
+    QE --> VS
+    VS --> RET[Retrieved Chunks]
+    RET --> PROMPT[Context + Question Prompt]
+    PROMPT --> GEM
+
+    NC --> DB[(SQLite)]
+    RAG --> DB
