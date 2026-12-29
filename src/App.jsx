@@ -575,7 +575,7 @@ function Footer() {
 }
 
 export default function App() {
-  const [theme, setTheme] = useState('dark')
+  const [theme, setTheme] = useState('light')
 
   return (
     <div className={`app theme-${theme}`}>

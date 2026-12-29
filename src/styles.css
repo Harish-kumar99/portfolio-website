@@ -2,23 +2,23 @@
 
 :root {
   font-family: 'DM Sans', sans-serif;
-  color: #eef2f8;
-  background: #090e17;
+  color: #4A3B33;
+  background: #F5EFE6;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --bg: #090e17;
-  --surface: #0f1724;
-  --surface-2: #162133;
-  --text: #eef2f8;
-  --muted: #94a3b8;
-  --line: #213047;
-  --accent: #38bdf8;
-  --accent-strong: #7dd3fc;
-  --accent-electric: #0ea5e9;
-  --on-accent: #061320;
-  --amber: #f59e0b;
-  --emerald: #34d399;
+  --bg: #F5EFE6;
+  --surface: #EBE2D5;
+  --surface-2: #E2D6C5;
+  --text: #4A3B33;
+  --muted: #6E6158;
+  --line: #D8CBBB;
+  --accent: #B45309;
+  --accent-strong: #92400E;
+  --accent-electric: #B45309;
+  --on-accent: #FAF5EE;
+  --amber: #B45309;
+  --emerald: #8C4A1A;
   --mono: 'DM Mono', monospace;
   --display: 'Manrope', sans-serif;
 }
@@ -47,27 +47,40 @@ button {
 }
 
 .app {
-  background:
-    radial-gradient(ellipse 70% 420px at 78% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%),
-    var(--bg);
+  background: var(--bg);
   color: var(--text);
   min-height: 100vh;
   transition: background .25s, color .25s;
 }
 
 .theme-light {
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --surface-2: #f1f5f9;
-  --text: #0f172a;
-  --muted: #475569;
-  --line: #dce4ee;
-  --accent: #0284c7;
-  --accent-strong: #0369a1;
-  --accent-electric: #0ea5e9;
-  --on-accent: #ffffff;
-  --amber: #d97706;
-  --emerald: #059669;
+  --bg: #F5EFE6;
+  --surface: #EBE2D5;
+  --surface-2: #E2D6C5;
+  --text: #4A3B33;
+  --muted: #6E6158;
+  --line: #D8CBBB;
+  --accent: #B45309;
+  --accent-strong: #92400E;
+  --accent-electric: #B45309;
+  --on-accent: #FAF5EE;
+  --amber: #B45309;
+  --emerald: #8C4A1A;
+}
+
+.theme-dark {
+  --bg: #120E0C;
+  --surface: #1A1411;
+  --surface-2: #241C18;
+  --text: #F5EFE6;
+  --muted: #B5A89D;
+  --line: #2F251F;
+  --accent: #D97706;
+  --accent-strong: #F59E0B;
+  --accent-electric: #D97706;
+  --on-accent: #120E0C;
+  --amber: #D97706;
+  --emerald: #D97706;
 }
 
 /* Header */
@@ -80,8 +93,7 @@ button {
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 86%, transparent);
-  backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
   position: sticky;
   top: 0;
   z-index: 40;
@@ -176,7 +188,6 @@ button {
   width: 7px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
 .button {
@@ -350,7 +361,7 @@ button {
   border-radius: 10px;
   padding: 12px;
   background: var(--surface);
-  box-shadow: 0 24px 70px #0000002e;
+  box-shadow: 0 12px 32px rgba(74, 59, 51, 0.08);
 }
 
 .portrait-frame {
@@ -380,7 +391,7 @@ button {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 7px;
-  box-shadow: 0 12px 35px #00000033;
+  box-shadow: 0 8px 24px rgba(74, 59, 51, 0.1);
 }
 
 .portrait-caption strong,
@@ -712,7 +723,6 @@ button {
 .timeline-dot.active {
   border-color: var(--accent);
   background: var(--accent);
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 15%, transparent);
 }
 
 .timeline-line {
@@ -1033,14 +1043,13 @@ button {
 
 .project-status-badge.tone-local i {
   background: var(--emerald);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--emerald) 16%, transparent);
 }
 
 /* Compact Architecture Preview Card (matches LivePreviewFrame dimensions) */
 .arch-preview-card {
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #080e1a;
+  background: var(--bg);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -1105,7 +1114,7 @@ button {
   align-items: center;
   justify-content: center;
   overflow-x: auto;
-  background: #080e1a;
+  background: var(--bg);
 }
 
 .arch-svg {
@@ -1146,8 +1155,8 @@ button {
 
 .arch-compact-inspector,
 .arch-node-inspector {
-  border-top: 1px solid #213047;
-  background: #0d1626;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
   padding: 11px 14px;
   display: flex;
   flex-direction: column;
@@ -1166,7 +1175,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #7dd3fc;
+  color: var(--accent);
   font: 700 12px var(--display);
 }
 
@@ -1175,18 +1184,18 @@ button {
   align-items: center;
   gap: 5px;
   font: 10px var(--mono);
-  color: #94a3b8;
+  color: var(--muted);
   padding: 3px 8px;
   border-radius: 4px;
-  border: 1px solid #213047;
-  background: #131f33;
+  border: 1px solid var(--line);
+  background: var(--bg);
 }
 
 .arch-compact-inspector p,
 .arch-node-inspector p {
   font-size: 11.5px;
   line-height: 1.55;
-  color: #cbd5e1;
+  color: var(--text);
   margin: 0;
 }
 
@@ -1204,16 +1213,15 @@ button {
   height: 6px;
   border-radius: 50%;
   background: var(--emerald);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--emerald) 16%, transparent);
 }
 
 .arch-mermaid-inline,
 .arch-mermaid-drawer {
   width: 100%;
-  background: #060b14;
+  background: var(--surface);
   padding: 12px 14px;
   border-radius: 6px;
-  border: 1px solid #213047;
+  border: 1px solid var(--line);
 }
 
 .arch-mermaid-drawer {
@@ -1229,13 +1237,13 @@ button {
   gap: 10px;
   margin-bottom: 8px;
   font: 10px var(--mono);
-  color: #94a3b8;
+  color: var(--muted);
 }
 
 .arch-mermaid-head button {
   background: transparent;
-  border: 1px solid #213047;
-  color: #7dd3fc;
+  border: 1px solid var(--line);
+  color: var(--accent);
   border-radius: 4px;
   padding: 3px 8px;
   font: 10px var(--mono);
@@ -1247,7 +1255,7 @@ button {
   margin: 0;
   overflow-x: auto;
   font: 11px/1.55 var(--mono);
-  color: #cbd5e1;
+  color: var(--text);
 }
 
 .arch-modal {
@@ -1257,7 +1265,7 @@ button {
 .arch-modal-body {
   flex: 1;
   overflow: auto;
-  background: #080e1a;
+  background: var(--bg);
   display: flex;
   flex-direction: column;
 }
@@ -1280,28 +1288,28 @@ button {
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
   padding: 12px 16px 16px;
-  border-top: 1px solid #213047;
-  background: #0b1322;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
 }
 
 .arch-mini-flow {
-  border: 1px solid #213047;
+  border: 1px solid var(--line);
   border-radius: 6px;
-  background: #101a2e;
+  background: var(--bg);
   padding: 10px 12px;
 }
 
 .arch-mini-flow strong {
   display: block;
   font: 700 12px var(--display);
-  color: #7dd3fc;
+  color: var(--accent);
   margin-bottom: 4px;
 }
 
 .arch-mini-flow span {
   display: block;
   font: 10.5px/1.55 var(--mono);
-  color: #cbd5e1;
+  color: var(--text);
 }
 
 .project-actions {
@@ -1619,7 +1627,6 @@ button {
   height: 6px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
 .preview-footer-actions {
@@ -1652,8 +1659,7 @@ button {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: #060a10cc;
-  backdrop-filter: blur(6px);
+  background: rgba(74, 59, 51, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1669,7 +1675,7 @@ button {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 28px 80px #00000066;
+  box-shadow: 0 18px 48px rgba(74, 59, 51, 0.18);
 }
 
 .preview-modal-bar {
@@ -1970,7 +1976,7 @@ button {
 .resume-frame-wrap {
   width: 100%;
   height: 760px;
-  background: #1a2230;
+  background: var(--surface-2);
 }
 
 .resume-frame-wrap iframe {

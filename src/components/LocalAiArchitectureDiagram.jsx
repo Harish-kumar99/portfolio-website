@@ -94,21 +94,21 @@ const EDGES = [
 ]
 
 const GROUP_STYLES = {
-  entry: { fill: '#132036', stroke: '#38bdf8', text: '#eef2f8', tag: 'UI' },
-  chat: { fill: '#0f252b', stroke: '#34d399', text: '#ecfdf5', tag: 'CHAT' },
-  llm: { fill: '#0c233a', stroke: '#38bdf8', text: '#f0f9ff', tag: 'CENTRAL LLM' },
-  rag: { fill: '#10213a', stroke: '#0ea5e9', text: '#e0f2fe', tag: 'RAG' },
-  ingest: { fill: '#161e34', stroke: '#818cf8', text: '#eef2ff', tag: 'INGESTION' },
-  vector: { fill: '#12223c', stroke: '#38bdf8', text: '#e0f2fe', tag: 'VECTOR DB' },
-  persistence: { fill: '#1b2234', stroke: '#94a3b8', text: '#f1f5f9', tag: 'SQLITE' },
+  entry: { fill: 'var(--surface)', stroke: '#4A3B33', text: 'var(--text)', tag: 'UI' },
+  chat: { fill: 'var(--surface)', stroke: '#75685F', text: 'var(--text)', tag: 'CHAT' },
+  llm: { fill: 'var(--surface-2)', stroke: '#B45309', text: 'var(--text)', tag: 'CENTRAL LLM' },
+  rag: { fill: 'var(--surface)', stroke: '#B45309', text: 'var(--text)', tag: 'RAG' },
+  ingest: { fill: 'var(--bg)', stroke: '#9E8F82', text: 'var(--text)', tag: 'INGESTION' },
+  vector: { fill: 'var(--surface)', stroke: '#B45309', text: 'var(--text)', tag: 'VECTOR DB' },
+  persistence: { fill: 'var(--surface)', stroke: '#75685F', text: 'var(--text)', tag: 'SQLITE' },
 }
 
 const EDGE_COLORS = {
-  entry: '#7dd3fc',
-  chat: '#34d399',
-  rag: '#38bdf8',
-  ingest: '#818cf8',
-  persistence: '#94a3b8',
+  entry: '#4A3B33',
+  chat: '#75685F',
+  rag: '#B45309',
+  ingest: '#8C7A6B',
+  persistence: '#75685F',
 }
 
 function DiagramSvg({ flowFilter, activeNodeId, onSelectNode, zoom, compact = false }) {
@@ -135,7 +135,7 @@ function DiagramSvg({ flowFilter, activeNodeId, onSelectNode, zoom, compact = fa
           <path
             d="M 28 0 L 0 0 0 28"
             fill="none"
-            stroke="rgba(148, 163, 184, 0.08)"
+            stroke="rgba(117, 104, 95, 0.12)"
             strokeWidth="1"
           />
         </pattern>
@@ -155,25 +155,22 @@ function DiagramSvg({ flowFilter, activeNodeId, onSelectNode, zoom, compact = fa
           </marker>
         ))}
 
-        <filter id="gemma-glow" x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow dx="0" dy="0" stdDeviation="6" floodColor="#38bdf8" floodOpacity="0.28" />
-        </filter>
       </defs>
 
-      <rect x="0" y="0" width="1120" height="618" rx="10" fill="#080e1a" />
-      <rect x="0" y="0" width="1120" height="618" rx="10" fill="url(#arch-grid)" />
+      <rect x="0" y="0" width="1120" height="618" rx="8" fill="var(--bg)" />
+      <rect x="0" y="0" width="1120" height="618" rx="8" fill="url(#arch-grid)" />
 
       <rect
         x="14"
         y="174"
         width="318"
         height="386"
-        rx="10"
-        fill="rgba(52, 211, 153, 0.03)"
-        stroke="rgba(52, 211, 153, 0.22)"
+        rx="8"
+        fill="rgba(117, 104, 95, 0.045)"
+        stroke="rgba(117, 104, 95, 0.35)"
         strokeDasharray="5 5"
       />
-      <text x="28" y="194" className="arch-zone-label" fill="#34d399">
+      <text x="28" y="194" className="arch-zone-label" fill="var(--muted)">
         NORMAL CHAT FLOW
       </text>
 
@@ -182,12 +179,12 @@ function DiagramSvg({ flowFilter, activeNodeId, onSelectNode, zoom, compact = fa
         y="174"
         width="292"
         height="428"
-        rx="10"
-        fill="rgba(56, 189, 248, 0.03)"
-        stroke="rgba(56, 189, 248, 0.24)"
+        rx="8"
+        fill="rgba(180, 83, 9, 0.04)"
+        stroke="rgba(180, 83, 9, 0.35)"
         strokeDasharray="5 5"
       />
-      <text x="574" y="194" className="arch-zone-label" fill="#38bdf8">
+      <text x="574" y="194" className="arch-zone-label" fill="var(--accent)">
         DOCUMENT Q&amp;A (RAG) FLOW
       </text>
 
@@ -196,12 +193,12 @@ function DiagramSvg({ flowFilter, activeNodeId, onSelectNode, zoom, compact = fa
         y="58"
         width="242"
         height="480"
-        rx="10"
-        fill="rgba(129, 140, 248, 0.035)"
-        stroke="rgba(129, 140, 248, 0.24)"
+        rx="8"
+        fill="rgba(140, 122, 107, 0.04)"
+        stroke="rgba(140, 122, 107, 0.35)"
         strokeDasharray="5 5"
       />
-      <text x="880" y="78" className="arch-zone-label" fill="#a5b4fc">
+      <text x="880" y="78" className="arch-zone-label" fill="var(--muted)">
         PDF INGESTION &amp; CHROMADB
       </text>
 
@@ -225,8 +222,8 @@ function DiagramSvg({ flowFilter, activeNodeId, onSelectNode, zoom, compact = fa
                   y="-11"
                   width="108"
                   height="22"
-                  rx="11"
-                  fill="#0b1526"
+                  rx="4"
+                  fill="var(--bg)"
                   stroke={stroke}
                   strokeWidth="1"
                 />
@@ -271,14 +268,14 @@ function DiagramSvg({ flowFilter, activeNodeId, onSelectNode, zoom, compact = fa
             }}
           >
             {node.kind === 'cylinder' ? (
-              <g filter={isSelected ? 'url(#gemma-glow)' : undefined}>
+              <g>
                 <path
                   d={`M ${node.x} ${node.y + 11}
                       L ${node.x} ${node.y + node.h - 11}
                       A ${node.w / 2} 11 0 0 0 ${node.x + node.w} ${node.y + node.h - 11}
                       L ${node.x + node.w} ${node.y + 11} Z`}
                   fill={style.fill}
-                  stroke={isSelected ? '#7dd3fc' : style.stroke}
+                  stroke={isSelected ? '#B45309' : style.stroke}
                   strokeWidth={isSelected ? 2.2 : 1.5}
                 />
                 <ellipse
@@ -286,57 +283,57 @@ function DiagramSvg({ flowFilter, activeNodeId, onSelectNode, zoom, compact = fa
                   cy={node.y + 11}
                   rx={node.w / 2}
                   ry="11"
-                  fill="#172845"
-                  stroke={isSelected ? '#7dd3fc' : style.stroke}
+                  fill="var(--surface-2)"
+                  stroke={isSelected ? '#B45309' : style.stroke}
                   strokeWidth={isSelected ? 2.2 : 1.5}
                 />
                 <text x={cx} y={cy + 9} textAnchor="middle" fill={style.text} className="arch-node-title">
                   {meta.label}
                 </text>
-                <text x={cx} y={cy + 23} textAnchor="middle" fill="#94a3b8" className="arch-node-sub">
+                <text x={cx} y={cy + 23} textAnchor="middle" fill="var(--muted)" className="arch-node-sub">
                   {style.tag}
                 </text>
               </g>
             ) : node.kind === 'llm' ? (
-              <g filter="url(#gemma-glow)">
+              <g>
                 <rect
                   x={node.x}
                   y={node.y}
                   width={node.w}
                   height={node.h}
-                  rx="10"
+                  rx="6"
                   fill={style.fill}
-                  stroke={isSelected ? '#e0f2fe' : '#38bdf8'}
-                  strokeWidth={isSelected ? 2.6 : 2.1}
+                  stroke={isSelected ? '#92400E' : '#B45309'}
+                  strokeWidth={isSelected ? 2.6 : 2}
                 />
                 <rect
                   x={cx - 46}
                   y={node.y - 10}
                   width="92"
                   height="18"
-                  rx="9"
-                  fill="#38bdf8"
+                  rx="4"
+                  fill="#B45309"
                 />
-                <text x={cx} y={node.y + 2} textAnchor="middle" fill="#061320" className="arch-llm-badge">
+                <text x={cx} y={node.y + 2} textAnchor="middle" fill="#FAF5EE" className="arch-llm-badge">
                   CENTRAL LLM
                 </text>
-                <text x={cx} y={cy + 2} textAnchor="middle" fill="#f8fafc" className="arch-llm-title">
+                <text x={cx} y={cy + 2} textAnchor="middle" fill="var(--text)" className="arch-llm-title">
                   {meta.label}
                 </text>
-                <text x={cx} y={cy + 20} textAnchor="middle" fill="#7dd3fc" className="arch-node-sub">
+                <text x={cx} y={cy + 20} textAnchor="middle" fill="#B45309" className="arch-node-sub">
                   Local Inference via Ollama
                 </text>
               </g>
             ) : (
-              <g filter={isSelected ? 'url(#gemma-glow)' : undefined}>
+              <g>
                 <rect
                   x={node.x}
                   y={node.y}
                   width={node.w}
                   height={node.h}
-                  rx={node.kind === 'pill' ? 21 : 8}
+                  rx={node.kind === 'pill' ? 18 : 6}
                   fill={style.fill}
-                  stroke={isSelected ? '#7dd3fc' : style.stroke}
+                  stroke={isSelected ? '#B45309' : style.stroke}
                   strokeWidth={isSelected ? 2.2 : 1.4}
                 />
                 <text
@@ -349,7 +346,7 @@ function DiagramSvg({ flowFilter, activeNodeId, onSelectNode, zoom, compact = fa
                   {meta.label}
                 </text>
                 {node.kind !== 'pill' && (
-                  <text x={cx} y={cy + 14} textAnchor="middle" fill="#94a3b8" className="arch-node-sub">
+                  <text x={cx} y={cy + 14} textAnchor="middle" fill="var(--muted)" className="arch-node-sub">
                     {style.tag}
                   </text>
                 )}
